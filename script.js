@@ -919,6 +919,45 @@ function initInfoModal() {
   });
 }
 
+// TRAINING PROGRAM MODAL
+function initTrainingModal() {
+  const modal = document.getElementById("trainingModal");
+  const openBtn = document.getElementById("openTrainingModal");
+  const closeBtn = document.getElementById("trainingModalClose");
+  const noBtn = document.getElementById("trainingBtnNo");
+  if (!modal || !openBtn) return;
+
+  function openModal() {
+    modal.classList.add("show");
+    modal.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+    closeBtn?.focus();
+  }
+
+  function closeModal(goHome = false) {
+    modal.classList.remove("show");
+    modal.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+    if (goHome) {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  }
+
+  openBtn.addEventListener("click", openModal);
+  closeBtn?.addEventListener("click", () => closeModal(false));
+  noBtn?.addEventListener("click", () => closeModal(true));
+
+  modal.addEventListener("click", (e) => {
+    if (e.target === modal) closeModal(false);
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && modal.classList.contains("show")) {
+      closeModal(false);
+    }
+  });
+}
+
 // SCORES PAGE DATA + RENDER
 
 const SCORE_DATA = [
@@ -1751,6 +1790,7 @@ function initExperienceCards() {
 document.addEventListener("DOMContentLoaded", () => {
   initCountdowns();
   initInfoModal();
+  initTrainingModal();
   initScores();
   initGallery();
   initGalleryShuffle();
@@ -1831,6 +1871,15 @@ function initNav() {
   const menu = document.getElementById('mobileMenu');
   const closeBtn = document.querySelector('.mobile-close');
   if (!header) return;
+
+  // Keep CSS --header-height synced with the un-scrolled fixed navbar height
+  function syncHeaderHeight() {
+    if (!header.classList.contains('scrolled')) {
+      document.documentElement.style.setProperty('--header-height', `${header.offsetHeight}px`);
+    }
+  }
+  syncHeaderHeight();
+  window.addEventListener('resize', syncHeaderHeight, { passive: true });
 
   // Scroll shrink
   let lastY = window.scrollY;

@@ -92,7 +92,7 @@
       z-index: 10;
       text-align: center;
       color: #fff;
-      max-width: 900px;
+      /* max-width: 900px; */
       margin: 0 auto;
       padding: 0 2rem;
     }
@@ -969,36 +969,6 @@
         ">Register Now →</a>
       </div>
 
-      <!-- Registration Countdown -->
-      <div class="hero-countdown" style="margin:1rem auto 2.5rem; max-width:480px; align-items:center;">
-        <div class="countdown-badge">
-          <span class="countdown-pulse-dot"></span>
-          <span>Registration Closes In</span>
-        </div>
-
-        <div class="countdown-digits">
-          <div class="countdown-box">
-            <span class="countdown-number reg-days">00</span>
-            <span class="countdown-unit">Days</span>
-          </div>
-          <span class="countdown-sep">:</span>
-          <div class="countdown-box">
-            <span class="countdown-number reg-hours">00</span>
-            <span class="countdown-unit">Hours</span>
-          </div>
-          <span class="countdown-sep">:</span>
-          <div class="countdown-box">
-            <span class="countdown-number reg-mins">00</span>
-            <span class="countdown-unit">Mins</span>
-          </div>
-          <span class="countdown-sep">:</span>
-          <div class="countdown-box">
-            <span class="countdown-number reg-secs">00</span>
-            <span class="countdown-unit">Secs</span>
-          </div>
-        </div>
-      </div>
-
       <div class="event-stats marathon-race-categories">
         <div class="stat-card">
           <span class="stat-number">01 KM</span>
@@ -1015,6 +985,81 @@
         <div class="stat-card">
           <span class="stat-number">21 KM</span>
           <span class="stat-label">Half Marathon</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRAINING PROGRAM SECTION -->
+  <section class="training-program-section" id="training-program">
+    <div class="container">
+      <div class="training-program-box">
+        <h2 class="training-program-heading">Kutchi Marathon Training Program</h2>
+        <ol class="training-program-notes">
+          <li>Marathon Training program 3 days a week.</li>
+          <li>Any KVO citizen can participate in Marathon training program.</li>
+        </ol>
+        <p class="training-program-subtitle">Below is a list of training centres with respective training days.</p>
+        <div class="training-table-wrap">
+          <table class="training-table">
+            <tbody>
+              <tr>
+                <td class="training-col-place"><span class="training-area">Ghatkopar(E)</span> - Nathpai Nagar Garden
+                </td>
+                <td class="training-col-days">Mon., Wed., Fri.</td>
+                <td class="training-col-contact">Raju Dedhia - 91671 57769</td>
+              </tr>
+              <tr>
+                <td class="training-col-place"><span class="training-area">Ghatkopar(W)</span> - BMC Garden, LBS Road
+                </td>
+                <td class="training-col-days">Tue., Thurs., Sat.</td>
+                <td class="training-col-contact">Raju Dedhia - 91671 57769</td>
+              </tr>
+              <tr>
+                <td class="training-col-place"><span class="training-area">Matunga</span> - 5 Garden</td>
+                <td class="training-col-days">Tue., Thurs., Sat.</td>
+                <td class="training-col-contact">Sunita Dedhia - 98194 31161</td>
+              </tr>
+              <tr>
+                <td class="training-col-place"><span class="training-area">Juhu Beach</span> - front of Juhu Hotel</td>
+                <td class="training-col-days">Tue., Thurs., Sat.</td>
+                <td class="training-col-contact">Jayesh Shah - 9324580987</td>
+              </tr>
+              <tr>
+                <td class="training-col-place"><span class="training-area">Goregaon (E)</span> - Goregaon Gymkhana</td>
+                <td class="training-col-days">Mon., Wed., Fri.</td>
+                <td class="training-col-contact">Ajay Shah - 98922 20322</td>
+              </tr>
+              <tr>
+                <td class="training-col-place"><span class="training-area">Andheri (E)</span> – Hemant Karkarey Park
+                </td>
+                <td class="training-col-days">Tue., Thurs., Sat.</td>
+                <td class="training-col-contact">Jigna Kenia - 98679 87568</td>
+              </tr>
+              <tr>
+                <td class="training-col-place"><span class="training-area">Chembur</span> – Gandhi Maidan</td>
+                <td class="training-col-days">Mon., Wed., Fri.</td>
+                <td class="training-col-contact">Jay Gangar - 98673 11335</td>
+              </tr>
+              <tr>
+                <td class="training-col-place">
+                  <span class="training-area">Mulund (W)</span> -
+                  <span class="training-venue-stack">
+                    <span class="training-area">Shri Mulund KVO Samaj,</span><br />
+                    Keva Fragrance, Near Indra Prasth Hall
+                  </span>
+                </td>
+                <td class="training-col-days">Mon., Wed., Fri.</td>
+                <td class="training-col-contact">Hiten Gada - 93200 65533</td>
+              </tr>
+              <tr>
+                <td class="training-col-place"><span class="training-area">Borivali (W)</span> - Dr. APJ Abdul Kalam
+                  Ground</td>
+                <td class="training-col-days">Tue., Thurs., Sat.</td>
+                <td class="training-col-contact">Hemina Shah - 98336 78194</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
       </div>
     </div>
@@ -1453,26 +1498,6 @@
         }
       });
     });
-  </script>
-  <script>
-    // Registration countdown for marathon page
-    (function () {
-      const deadline = new Date("2026-11-30T23:59:59+05:30").getTime();
-      const dEl = document.querySelector(".reg-days");
-      const hEl = document.querySelector(".reg-hours");
-      const mEl = document.querySelector(".reg-mins");
-      const sEl = document.querySelector(".reg-secs");
-      if (!dEl || !hEl || !mEl || !sEl) return;
-      function tick() {
-        const diff = deadline - Date.now();
-        if (diff <= 0) { dEl.textContent = "00"; hEl.textContent = "00"; mEl.textContent = "00"; sEl.textContent = "00"; return; }
-        dEl.textContent = String(Math.floor(diff / (1000 * 60 * 60 * 24))).padStart(2, "0");
-        hEl.textContent = String(Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60))).padStart(2, "0");
-        mEl.textContent = String(Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60))).padStart(2, "0");
-        sEl.textContent = String(Math.floor((diff % (1000 * 60)) / 1000)).padStart(2, "0");
-      }
-      tick(); setInterval(tick, 1000);
-    })();
   </script>
   <div class="cursor-dot" aria-hidden="true"></div>
   <div class="cursor-ring" aria-hidden="true"></div>

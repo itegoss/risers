@@ -1,4 +1,5 @@
 :root {
+  --header-height: 88px;
   --orange-main: #ff7a00;
   --orange-soft: #ffe1c2;
   --orange-light: #fff4e8;
@@ -1041,12 +1042,13 @@ section {
 
 .hero {
   position: relative;
-  min-height: calc(100vh - 0px);
-  padding: clamp(6rem, 10vw, 10rem) 0 5rem;
+  margin-top: var(--header-height, 88px);
+  min-height: min(calc(100vh - var(--header-height, 88px)), 76vw);
+  padding: 2rem 0 clamp(1.75rem, 4.5vh, 3.25rem);
   color: #fff;
   overflow: hidden;
   display: flex;
-  align-items: center;
+  align-items: flex-end;
 }
 
 .hero-video {
@@ -1055,13 +1057,72 @@ section {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center 40%;
 }
 
 .hero-overlay {
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle at 15% 20%, rgba(255, 140, 60, 0.12), transparent 65%),
-    linear-gradient(135deg, rgba(10, 10, 16, 0.35), rgba(10, 8, 3, 0.15));
+  background: radial-gradient(circle at 15% 20%, rgba(255, 140, 60, 0.1), transparent 65%),
+    linear-gradient(to bottom, rgba(10, 10, 16, 0.06) 0%, rgba(10, 10, 16, 0.12) 55%, rgba(10, 10, 16, 0.48) 100%);
+}
+
+.hero-banner-cta-wrap {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+.hero-banner-cta {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  justify-items: center;
+  gap: 1.5rem;
+  width: 100%;
+}
+
+.hero-reg-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.95rem 2.25rem;
+  border-radius: 999px;
+  font-size: clamp(0.95rem, 1.15vw, 1.1rem);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: #fff;
+  text-decoration: none;
+  border: 1.5px solid rgba(255, 255, 255, 0.45);
+  backdrop-filter: blur(8px);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+  white-space: nowrap;
+}
+
+.hero-reg-btn-marathon {
+  background: linear-gradient(135deg, #ff7a00, #ff5b1f);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45), 0 6px 20px rgba(255, 122, 0, 0.45);
+}
+
+.hero-reg-btn-marathon:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.5), 0 8px 26px rgba(255, 122, 0, 0.65);
+  filter: brightness(1.06);
+}
+
+.hero-reg-btn-training {
+  background: linear-gradient(135deg, #0edc5c, #2d7044);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45), 0 6px 20px rgba(45, 112, 68, 0.45);
+}
+
+.hero-reg-btn-training:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.5), 0 8px 26px rgba(45, 112, 68, 0.65);
+  filter: brightness(1.08);
 }
 
 .hero-sponsor-logos {
@@ -1662,17 +1723,22 @@ section {
   gap: 1.5rem !important;
   margin-top: 2.5rem !important;
   width: 100% !important;
-  max-width: 920px !important;
+  max-width: 980px !important;
   margin-inline: auto !important;
 }
 
 .marathon-race-categories .stat-card {
-  padding: 1.8rem 1.2rem !important;
+  padding: 1.8rem 1rem !important;
   min-width: 0 !important;
   text-align: center !important;
   background: rgba(255, 255, 255, 0.08) !important;
   border: 1px solid rgba(255, 140, 50, 0.35) !important;
   box-shadow: 0 14px 35px rgba(0, 0, 0, 0.35) !important;
+}
+
+.marathon-race-categories .stat-number {
+  font-size: clamp(2.15rem, 3.2vw, 2.95rem) !important;
+  white-space: nowrap;
 }
 
 .marathon-race-categories .stat-card:hover {
@@ -5288,7 +5354,12 @@ section {
 
 @media (max-width: 900px) {
   .hero {
-    padding: 5rem 0 3rem;
+    padding: 1.5rem 0 2rem;
+  }
+
+  .hero-reg-btn {
+    padding: 0.8rem 1.5rem;
+    font-size: 0.92rem;
   }
 
   .hero-progress-panel {
@@ -5306,6 +5377,40 @@ section {
 }
 
 @media (max-width: 640px) {
+  .hero {
+    min-height: 0;
+    padding: 0;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero-video {
+    position: relative;
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  .hero-overlay {
+    display: none;
+  }
+
+  .hero-banner-cta-wrap {
+    max-width: 100%;
+    padding: 1rem 1rem 1.25rem;
+    background: linear-gradient(135deg, #0d1826 0%, #15261e 100%);
+  }
+
+  .hero-banner-cta {
+    gap: 0.75rem;
+  }
+
+  .hero-reg-btn {
+    width: 100%;
+    padding: 0.85rem 0.9rem;
+    font-size: 0.88rem;
+  }
 
   .hero-actions,
   .score-actions,
@@ -5335,6 +5440,12 @@ section {
 
   .footer-grid {
     grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  }
+}
+
+@media (max-width: 420px) {
+  .hero-banner-cta {
+    grid-template-columns: 1fr;
   }
 }
 
@@ -6853,4 +6964,283 @@ section {
 
 body {
   -webkit-font-smoothing: antialiased;
+}
+
+/* TRAINING PROGRAM POPUP MODAL */
+
+.training-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 500;
+  background: rgba(6, 10, 20, 0.76);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.28s ease, visibility 0.28s ease;
+}
+
+.training-modal-backdrop.show {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.training-modal {
+  position: relative;
+  width: min(860px, 100%);
+  max-height: calc(100vh - 2rem);
+  overflow-y: auto;
+  background: #ffffff;
+  color: #1f1f25;
+  border-radius: 20px;
+  padding: 2rem 2rem 1.75rem;
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.45);
+  transform: translateY(18px) scale(0.97);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.training-modal-backdrop.show .training-modal {
+  transform: translateY(0) scale(1);
+}
+
+.training-modal-close {
+  position: absolute;
+  top: 0.9rem;
+  right: 1rem;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid #d9dce3;
+  background: #f5f6f8;
+  color: #1f1f25;
+  font-size: 1rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.training-modal-close:hover {
+  background: #e9ecf1;
+  transform: scale(1.06);
+}
+
+.training-modal-title {
+  margin: 0 0 1.25rem;
+  padding: 0 2rem;
+  text-align: center;
+  font-size: clamp(1.25rem, 2.2vw, 1.65rem);
+  font-weight: 700;
+  color: #111111;
+}
+
+.training-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: 6px;
+}
+
+.training-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+  line-height: 1.35;
+}
+
+.training-table td {
+  border: 1.5px solid #2b2b2b;
+  padding: 0.45rem 0.65rem;
+  font-weight: 700;
+  vertical-align: middle;
+}
+
+.training-col-place {
+  background: #fbf3b3;
+  color: #1a1a1a;
+}
+
+.training-area {
+  color: #c63b1e;
+}
+
+.training-venue-stack {
+  display: inline-block;
+  vertical-align: middle;
+  font-size: 0.84rem;
+  line-height: 1.25;
+}
+
+.training-col-days {
+  background: #fae2d8;
+  color: #1f1f25;
+  white-space: nowrap;
+}
+
+.training-col-contact {
+  background: #d2ecf7;
+  color: #1f1f25;
+  white-space: nowrap;
+}
+
+.training-modal-actions {
+  margin-top: 1.4rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.training-btn-yes,
+.training-btn-no {
+  min-width: 130px;
+  padding: 0.78rem 2rem;
+  border-radius: 999px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  border: none;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.training-btn-yes {
+  background: linear-gradient(135deg, #1b4d2e, #2d7044);
+  color: #ffffff;
+  box-shadow: 0 10px 24px rgba(27, 77, 46, 0.35);
+}
+
+.training-btn-yes:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px rgba(27, 77, 46, 0.45);
+  filter: brightness(1.06);
+}
+
+.training-btn-no {
+  background: #f1f2f5;
+  color: #1f1f25;
+  border: 1.5px solid #cfd4dd;
+}
+
+.training-btn-no:hover {
+  transform: translateY(-2px);
+  background: #e4e7ed;
+}
+
+@media (max-width: 640px) {
+  .training-modal {
+    padding: 1.65rem 0.95rem 1.35rem;
+    border-radius: 16px;
+  }
+
+  .training-modal-title {
+    padding: 0 1.75rem;
+    margin-bottom: 1rem;
+    font-size: 1.15rem;
+  }
+
+  .training-table {
+    font-size: 0.8rem;
+  }
+
+  .training-table td {
+    padding: 0.4rem 0.5rem;
+  }
+
+  .training-btn-yes,
+  .training-btn-no {
+    flex: 1 1 120px;
+    padding: 0.75rem 1.25rem;
+  }
+}
+
+/* MARATHON PAGE TRAINING PROGRAM SECTION */
+
+.training-program-section {
+  position: relative;
+  padding: 5.5rem 0;
+  background: radial-gradient(circle at 20% 20%, rgba(255, 122, 0, 0.14), transparent 55%),
+    linear-gradient(180deg, #1b1822 0%, #141021 100%);
+}
+
+.training-program-box {
+  /* max-width: 960px; */
+  margin: 0 auto;
+  padding: 3rem 2.75rem 2.85rem;
+  background: #ffffff;
+  color: #1f1f25;
+  border-radius: 22px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+  text-align: left;
+}
+
+.training-program-heading {
+  margin: 0 0 1.5rem;
+  text-align: center;
+  font-size: clamp(1.4rem, 2.4vw, 1.85rem);
+  font-weight: 700;
+  color: #111111;
+}
+
+.training-program-notes {
+  margin: 0 0 1.4rem;
+  padding-left: 1.35rem;
+  color: #555962;
+  font-size: 1.03rem;
+  line-height: 1.85;
+}
+
+.training-program-notes li+li {
+  margin-top: 0.35rem;
+}
+
+.training-program-box .training-program-subtitle {
+  margin: 0 0 1.15rem;
+  max-width: none;
+  font-size: 1.03rem;
+  font-weight: 700;
+  line-height: 1.6;
+  color: #3f434a;
+  opacity: 1;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.training-program-box .training-table {
+  font-size: 0.98rem;
+  line-height: 1.55;
+}
+
+.training-program-box .training-table td {
+  padding: 0.85rem 1rem;
+}
+
+@media (max-width: 640px) {
+  .training-program-section {
+    padding: 3.5rem 0;
+  }
+
+  .training-program-box {
+    padding: 1.65rem 1.05rem;
+    border-radius: 16px;
+  }
+
+  .training-program-notes,
+  .training-program-box .training-program-subtitle {
+    font-size: 0.92rem;
+  }
+
+  .training-program-box .training-table td {
+    padding: 0.65rem 0.7rem;
+  }
 }

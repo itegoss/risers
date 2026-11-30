@@ -155,15 +155,16 @@
 
   <!-- HERO SECTION WITH VIDEO BG -->
   <section class="hero" id="about">
-    <video class="hero-video" autoplay muted loop playsinline>
-      <!-- Dummy video – yaha apna file path daal dena -->
+    <!-- <video class="hero-video" autoplay muted loop playsinline>
       <source src="new.webm" type="video/webm" />
-    </video>
+    </video> -->
+    <img src="assests/Untitled Design.jpeg" alt="Hero Background" class="hero-video">
+
     <div class="hero-overlay"></div>
-    <div class="hero-sponsor-logos">
+    <!-- <div class="hero-sponsor-logos">
       <img src="assests/antara-marathon-2027.jpg" alt="Antara Kutchi Marathon 2027" class="hero-sponsor-logo"
         style="border-radius: 18px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); border: 2px solid rgba(255, 255, 255, 0.4);" />
-    </div>
+    </div> -->
 
     <!-- Route Image Modal -->
     <div class="route-modal" id="routeModal">
@@ -176,58 +177,15 @@
       <img id="routeImage" src="" alt="Marathon Route" />
     </div>
 
-    <div class="container">
-      <div class="hero-grid">
-        <div class="hero-content">
-          <div class="hero-badge">Committed to Fitness</div>
-          <h1>
-            Antara Kutchi Marathon 2027<br />
-            <span style="font-size:0.5em;font-weight:400;opacity:0.85;">Registrations Are Now Open!</span>
-          </h1>
-
-          <!-- Registration Countdown Timer -->
-          <div class="hero-countdown" id="heroCountdown">
-            <div class="countdown-badge">
-              <span class="countdown-pulse-dot"></span>
-              <span>Registration Closes In</span>
-            </div>
-
-            <div class="countdown-digits">
-              <div class="countdown-box">
-                <span class="countdown-number" id="countDays">00</span>
-                <span class="countdown-unit">Days</span>
-              </div>
-              <span class="countdown-sep">:</span>
-              <div class="countdown-box">
-                <span class="countdown-number" id="countHours">00</span>
-                <span class="countdown-unit">Hours</span>
-              </div>
-              <span class="countdown-sep">:</span>
-              <div class="countdown-box">
-                <span class="countdown-number" id="countMins">00</span>
-                <span class="countdown-unit">Minutes</span>
-              </div>
-              <span class="countdown-sep">:</span>
-              <div class="countdown-box">
-                <span class="countdown-number" id="countSecs">00</span>
-                <span class="countdown-unit">Seconds</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="hero-actions">
-            <a href="https://events.risers.in" class="btn btn-primary" target="_blank" rel="noopener" style="
-              font-size:1.15rem; padding:1.05rem 2.8rem; 
-              background:linear-gradient(135deg,#ff7a00,#ff6b35);
-              border:none; border-radius:50px; color:#fff; font-weight:700;
-              box-shadow:0 10px 32px rgba(255,122,0,0.5);
-              transition:all 0.3s ease;
-            ">
-              Register Now →
-            </a>
-          </div>
-
-        </div>
+    <div class="hero-banner-cta-wrap">
+      <div class="hero-banner-cta" aria-label="Registration options">
+        <a href="https://events.risers.in" class="btn hero-reg-btn hero-reg-btn-marathon" target="_blank"
+          rel="noopener">
+          Marathon Registration →
+        </a>
+        <button type="button" class="btn hero-reg-btn hero-reg-btn-training" id="openTrainingModal">
+          Training Registration →
+        </button>
       </div>
     </div>
   </section>
@@ -906,6 +864,75 @@
         <div class="modal-scroll-shell" id="modalScrollShell">
           <div class="modal-panes" id="modalPanes"></div>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TRAINING PROGRAM POPUP MODAL -->
+  <div class="training-modal-backdrop" id="trainingModal" aria-hidden="true">
+    <div class="training-modal" role="dialog" aria-modal="true" aria-labelledby="trainingModalTitle">
+      <button type="button" class="training-modal-close" id="trainingModalClose" aria-label="Close dialog">✕</button>
+      <h2 id="trainingModalTitle" class="training-modal-title">Kutchi Marathon Training Program</h2>
+      <div class="training-table-wrap">
+        <table class="training-table">
+          <tbody>
+            <tr>
+              <td class="training-col-place"><span class="training-area">Ghatkopar(E)</span> - Nathpai Nagar Garden</td>
+              <td class="training-col-days">Mon., Wed., Fri.</td>
+              <td class="training-col-contact">Raju Dedhia - 91671 57769</td>
+            </tr>
+            <tr>
+              <td class="training-col-place"><span class="training-area">Ghatkopar(W)</span> - BMC Garden, LBS Road</td>
+              <td class="training-col-days">Tue., Thurs., Sat.</td>
+              <td class="training-col-contact">Raju Dedhia - 91671 57769</td>
+            </tr>
+            <tr>
+              <td class="training-col-place"><span class="training-area">Matunga</span> - 5 Garden</td>
+              <td class="training-col-days">Tue., Thurs., Sat.</td>
+              <td class="training-col-contact">Sunita Dedhia - 98194 31161</td>
+            </tr>
+            <tr>
+              <td class="training-col-place"><span class="training-area">Juhu Beach</span> - front of Juhu Hotel</td>
+              <td class="training-col-days">Tue., Thurs., Sat.</td>
+              <td class="training-col-contact">Jayesh Shah - 9324580987</td>
+            </tr>
+            <tr>
+              <td class="training-col-place"><span class="training-area">Goregaon (E)</span> - Goregaon Gymkhana</td>
+              <td class="training-col-days">Mon., Wed., Fri.</td>
+              <td class="training-col-contact">Ajay Shah - 98922 20322</td>
+            </tr>
+            <tr>
+              <td class="training-col-place"><span class="training-area">Andheri (E)</span> – Hemant Karkarey Park</td>
+              <td class="training-col-days">Tue., Thurs., Sat.</td>
+              <td class="training-col-contact">Jigna Kenia - 98679 87568</td>
+            </tr>
+            <tr>
+              <td class="training-col-place"><span class="training-area">Chembur</span> – Gandhi Maidan</td>
+              <td class="training-col-days">Mon., Wed., Fri.</td>
+              <td class="training-col-contact">Jay Gangar - 98673 11335</td>
+            </tr>
+            <tr>
+              <td class="training-col-place">
+                <span class="training-area">Mulund (W)</span> -
+                <span class="training-venue-stack">
+                  <span class="training-area">Shri Mulund KVO Samaj,</span><br />
+                  Keva Fragrance, Near Indra Prasth Hall
+                </span>
+              </td>
+              <td class="training-col-days">Mon., Wed., Fri.</td>
+              <td class="training-col-contact">Hiten Gada - 93200 65533</td>
+            </tr>
+            <tr>
+              <td class="training-col-place"><span class="training-area">Borivali (W)</span> - Dr. APJ Abdul Kalam Ground</td>
+              <td class="training-col-days">Tue., Thurs., Sat.</td>
+              <td class="training-col-contact">Hemina Shah - 98336 78194</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="training-modal-actions">
+        <a href="https://pages.razorpay.com/pl_U5tdOP3IYUObkh/view" class="btn training-btn-yes" id="trainingBtnYes">Yes</a>
+        <button type="button" class="btn training-btn-no" id="trainingBtnNo">No</button>
       </div>
     </div>
   </div>
